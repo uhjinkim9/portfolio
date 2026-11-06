@@ -16,7 +16,7 @@ env:
   REGISTRY: ghcr.io
   IMAGE_NAME: portfolio
   GITOPS_REPOSITORY: uhjinkim9/helm-chart
-  GITOPS_BRANCH: aws-migration
+  GITOPS_BRANCH: main
   CHART_PATH: charts/portfolio
 
 jobs:
