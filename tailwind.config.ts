@@ -5,10 +5,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#171713",
-        paper: "#f5f3ee",
-        ember: "#e65d14",
-        line: "#d8d4ca",
+        ink: "#1e292f",
+        paper: "#fdfdfc",
+        ember: "var(--mercury-accent)",
+        line: "#dce1e4",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "sans-serif"],

@@ -4,7 +4,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   Database,
-  Download,
   Github,
   Layers3,
   Mail,
@@ -15,19 +14,20 @@ import { Header } from "@/components/header";
 import { otherExperiences, projects } from "@/lib/projects";
 
 const skills = [
-  "Next.js",
-  "React",
-  "NestJS",
-  "TypeScript",
-  "TypeORM",
-  "MariaDB",
+  "AWS",
+  "Kubernetes / k3s",
+  "Argo CD",
+  "GitHub Actions",
+  "Terraform (전환 중)",
+  "HAProxy",
+  "Traefik",
+  "Linux / systemd",
   "PostgreSQL",
   "RabbitMQ",
   "Docker",
-  "Kubernetes",
   "Jenkins",
-  "ArgoCD",
   "Keycloak",
+  "NestJS",
 ];
 
 export default function Home() {
@@ -38,16 +38,15 @@ export default function Home() {
         <div className="absolute inset-y-0 right-0 hidden w-[38%] border-l border-line fine-grid lg:block" />
         <div className="container-grid relative grid min-h-[calc(100vh-64px)] items-center py-20 lg:grid-cols-[1fr_360px] lg:gap-20">
           <div>
-            <div className="eyebrow mb-9">Full-stack Engineer · Seoul</div>
+            <div className="eyebrow mb-9">DevOps Portfolio · Seoul</div>
             <h1 className="max-w-5xl text-[clamp(2.65rem,6.8vw,6.65rem)] font-black leading-[.94] tracking-[-.055em]">
-              문제를 읽고,
+              서비스를 배포하고,
               <br />
-              <span className="text-ember">구조로 답합니다.</span>
+              <span className="text-ember">운영을 설계합니다.</span>
             </h1>
             <p className="mt-9 max-w-2xl text-lg font-medium leading-8 text-black/65 md:text-xl">
-              비즈니스 도메인을 정밀한 시스템 구조로 풀어내고,
-              <br className="hidden sm:block" /> 기획부터 DevOps까지 제품의 전
-              과정을 책임지는 김어진입니다.
+              백엔드 개발 경험을 바탕으로 배포와 운영을 설계하는 김어진입니다.
+              개인 서비스를 AWS k3s로 이전하고 GitOps 배포 흐름을 구성했습니다.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <a
@@ -56,19 +55,13 @@ export default function Home() {
               >
                 프로젝트 보기 <ArrowDown size={17} />
               </a>
-              <a
-                href="/kim-eojin-portfolio.pdf"
-                download="김어진-포트폴리오.pdf"
-                className="flex items-center gap-3 border border-ink px-6 py-4 text-sm font-bold transition hover:border-ember hover:bg-ember hover:text-white"
-              >
-                PDF 다운로드 <Download size={17} />
-              </a>
             </div>
           </div>
           <aside className="mt-16 border-t-2 border-ink lg:mt-0">
+            <div className="mercury-portrait" aria-hidden="true" />
             {[
-              ["LATEST", "개인 서비스 통합 인증·가계부 개발"],
-              ["FOCUS", "Domain · Delivery · FullStack"],
+              ["LATEST", "Mercury Lab 개인 서비스 AWS 이전"],
+              ["FOCUS", "Cloud · GitOps · Reliability"],
               ["EMAIL", "uhjinkim9@gmail.com"],
             ].map(([k, v]) => (
               <div
@@ -93,22 +86,20 @@ export default function Home() {
           <div>
             <div className="eyebrow">About</div>
             <p className="mt-5 max-w-xs text-sm leading-7 text-white/50">
-              좋은 코드는 현실의 문제를 정확하게 이해하는 데서 시작된다고
-              믿습니다.
+              회사에서는 애플리케이션 개발과 가오픈 배포를 경험했고,
+              개인 프로젝트에서는 네트워크와 데이터 이전까지 직접 맡았습니다.
             </p>
           </div>
           <div>
             <p className="text-[1.6rem] font-bold leading-[1.45] tracking-tight md:text-[2.55rem] md:leading-[1.35]">
-              사용자의 언어를 <span className="text-ember">데이터 모델</span>로,
-              <br />
-              복잡한 흐름을 <span className="text-ember">단단한 아키텍처</span>
-              로 바꿉니다.
+              배포 경로와 데이터 전환 순서를 설계하고,
+              <span className="text-ember"> 실제 응답과 동기화 상태</span>로 결과를 확인합니다.
             </p>
             <div className="mt-16 grid gap-px bg-white/15 sm:grid-cols-3">
               {[
-                ["3", "주요 구축 프로젝트"],
-                ["0 → 1", "기획부터 가오픈까지"],
-                ["Full", "Frontend to DevOps"],
+                ["AWS k3s", "개인 서비스 클라우드 이전"],
+                ["GitOps", "GitHub Actions · Argo CD"],
+                ["DB 4개", "PostgreSQL 복원 확인"],
               ].map(([n, t]) => (
                 <div key={t} className="bg-ink py-7 sm:px-6">
                   <strong className="block text-3xl text-ember">{n}</strong>
@@ -279,27 +270,27 @@ export default function Home() {
         <div className="container-grid">
           <div className="eyebrow">Key Competencies</div>
           <h2 className="mt-5 max-w-3xl text-[1.9rem] font-black tracking-tight md:text-[3.2rem]">
-            끝까지 만드는 개발자의 세 가지 힘
+            인프라 설계부터 배포 검증까지
           </h2>
           <div className="mt-16 grid border-l border-t border-line md:grid-cols-3">
             {[
               [
                 Database,
                 "01",
-                "도메인 분석력",
-                "엑셀과 수기 업무 속 현업의 페인 포인트를 읽고, 비즈니스 규칙을 데이터 구조로 정제합니다.",
+                "데이터 이전과 복구",
+                "PostgreSQL을 선복원하고 기존 앱의 쓰기를 확인했습니다. 백업·복구와 장애 알림의 검증 범위를 정리하고 있습니다.",
               ],
               [
                 Layers3,
                 "02",
-                "주도적 실행력",
-                "UI/UX 설계부터 API, 배포 자동화와 가오픈 환경까지 제품 구축의 전 과정을 완주합니다.",
+                "GitOps 배포",
+                "GitHub Actions의 이미지 빌드부터 Helm 태그 갱신과 Argo CD 동기화까지 배포 흐름을 구성했습니다.",
               ],
               [
                 ServerCog,
                 "03",
-                "빠른 기술 적용 & AI 활용",
-                "생소한 언어나 스택을 빠르게 습득하고, AI 도구와 명확한 가이드를 활용해 개발 생산성을 높입니다.",
+                "클라우드 네트워크",
+                "Public Bastion과 Private k3s의 진입 경로를 구성하고, AWS 리소스를 Terraform으로 전환하고 있습니다.",
               ],
             ].map(([Icon, no, title, desc]) => {
               const C = Icon as typeof Database;

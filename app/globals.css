@@ -4,6 +4,7 @@
 
 :root {
   color-scheme: light;
+  --mercury-accent: #4c6978;
 }
 
 * {
@@ -12,14 +13,14 @@
 
 body {
   margin: 0;
-  color: #171713;
-  background: #f5f3ee;
+  color: #1e292f;
+  background: #fdfdfc;
   font-family: var(--font-sans), sans-serif;
   word-break: keep-all;
 }
 
 ::selection {
-  background: #e65d14;
+  background: #4c6978;
   color: white;
 }
 
@@ -32,7 +33,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  color: #e65d14;
+  color: var(--mercury-accent);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -41,17 +42,17 @@ body {
 
 .eyebrow::before {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: 22px;
+  height: 1px;
   background: currentColor;
-  transform: rotate(45deg);
+
 }
 
 .fine-grid {
   background-image:
-    linear-gradient(to right, rgba(23, 23, 19, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 23, 19, 0.055) 1px, transparent 1px);
-  background-size: 24px 24px;
+    linear-gradient(to right, rgba(76, 105, 120, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(76, 105, 120, 0.09) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
 .project-image {
@@ -65,4 +66,24 @@ body {
   .container-grid {
     width: min(100% - 28px, 1240px);
   }
+}
+
+section.bg-ink {
+  --mercury-accent: #a7bbc6;
+}
+
+.mercury-portrait {
+  position: relative;
+  aspect-ratio: 1.42;
+  overflow: hidden;
+  background: #e8eef0 url("/images/mercury-curation.png") center / cover no-repeat;
+}
+
+.mercury-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 19% 9%;
+  border: 1px solid rgba(76, 105, 120, 0.42);
+  border-radius: 50%;
+  transform: rotate(-18deg);
 }

@@ -9,9 +9,9 @@ const noto = Noto_Sans_KR({
 });
 
 export const metadata: Metadata = {
-  title: "김어진 | Full-stack Engineer",
+  title: "김어진 | DevOps Portfolio",
   description:
-    "비즈니스 도메인을 시스템 구조로 풀어내는 풀스택 개발자 김어진의 포트폴리오",
+    "AWS k3s 이전, GitOps 배포, PostgreSQL 데이터 이전 경험을 담은 김어진의 DevOps 포트폴리오",
   icons: {
     icon: "/icons/mercury-lab.png",
     shortcut: "/icons/mercury-lab.png",

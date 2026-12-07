@@ -29,9 +29,73 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "groupware",
+    slug: "aws-k3s-migration",
     no: "01",
-    kind: "Enterprise Platform",
+    kind: "개인 프로젝트 · Cloud & DevOps",
+    title: "개인 서비스 AWS k3s 이전",
+    subtitle: "NHN Cloud에서 AWS로 데이터와 배포 환경을 이전",
+    period: "2026 · 11.26 기준",
+    team: "1명",
+    role: "인프라 설계 · DB 이전 · GitOps 구성",
+    metric: "DB 4개",
+    metricLabel: "AWS PostgreSQL 복원 및 기존 앱에서 데이터 수정 확인",
+    description:
+      "Private k3s의 외부 진입 경로를 구성하고 PostgreSQL을 먼저 이전했습니다. GitHub Actions와 Argo CD로 배포 흐름을 정비했으며, Terraform 전환과 백업·복구 검증을 이어가고 있습니다.",
+    tags: ["AWS", "k3s", "HAProxy", "Traefik", "Argo CD", "GitHub Actions", "PostgreSQL", "Terraform"],
+    summary:
+      "Mercury Lab 개인 서비스를 NHN Cloud에서 AWS k3s로 이전한 프로젝트입니다. 비용과 운영 복잡도를 고려해 Public Bastion, Private k3s, 통합 PostgreSQL을 선택했습니다. 서비스 연속성을 목표로 전환 순서를 설계했습니다.",
+    sections: [
+      {
+        eyebrow: "Network",
+        title: "Public Bastion과 Private k3s의 역할을 나누다",
+        body: [
+          "Public Bastion의 HAProxy가 TCP 80/443을 Private k3s의 Traefik으로 전달합니다. 앱은 IngressRoute, cert-manager의 HTTP-01 solver는 traefik IngressClass를 지정한 일반 Ingress를 사용했습니다.",
+          "ALB와 DB HA 클러스터는 개인 서비스 규모에 따른 비용과 운영 부담을 고려해 보류했습니다. 외부에서 HTTP 308 리다이렉트와 HTTPS 200 응답을 확인했습니다.",
+        ],
+      },
+      {
+        eyebrow: "Migration",
+        title: "DB를 먼저 복원하고 기존 앱의 쓰기를 확인하다",
+        body: [
+          "AWS PostgreSQL 18.6에 DB 4개를 복원했습니다. autossh와 systemd로 임시 SSH 브리지를 구성해 NHN에서 실행 중인 앱이 AWS DB를 사용하도록 연결하고 실제 데이터 수정까지 확인했습니다.",
+          "AWS 앱 사전 배포, hosts 및 curl --resolve 검증, DNS 전환, 안정화 후 임시 브리지 정리 순으로 전환을 계획했습니다. 서비스 이전을 완료했으며 실제 중단 시간은 측정하지 않았습니다.",
+        ],
+      },
+      {
+        eyebrow: "GitOps",
+        title: "서비스 배포 상태를 Argo CD에서 확인하다",
+        body: [
+          "App-of-Apps를 구성하고 일부 OutOfSync 항목은 Diff를 검토한 뒤 수동으로 동기화했습니다. 이후 GitOps 브랜치를 main으로 통합하고 Root 및 자식 Application 8개의 Synced / Healthy 상태를 확인했습니다.",
+          "GitHub Actions가 빌드한 GHCR 이미지의 태그를 Helm values에 반영하면 Argo CD가 변경을 동기화하는 흐름을 구성했습니다. Keycloak은 JDBC_PING과 mTLS 로그, ISPN 채널 및 단일 노드 클러스터 초기화를 확인했습니다.",
+        ],
+      },
+      {
+        eyebrow: "IaC · 진행 중",
+        title: "수동 구성한 AWS 리소스를 Terraform으로 옮기다",
+        body: [
+          "bootstrap과 environments/prod를 분리하고 VPC, 서브넷, 라우팅, 보안 그룹, VPC Endpoint, Bastion EC2를 관리 대상으로 정리했습니다.",
+          "기존 리소스의 import, state 관리, drift 해소 및 무변경 plan 확인은 후속 작업입니다.",
+        ],
+      },
+      {
+        eyebrow: "Recovery · 검증 예정",
+        title: "PostgreSQL 백업과 장애 알림 절차를 설계하다",
+        body: [
+          "pg_dump와 pg_dumpall로 데이터와 전역 객체를 백업하고 Cloudflare R2에 암호화 보관하는 복구 절차를 문서화했습니다. systemd OnFailure에서 Python 스크립트를 통해 Discord로 알리는 흐름을 설계했습니다.",
+          "예약 실행, R2 업로드, 실패 알림 수신과 격리 환경 복원을 검증할 예정입니다. RPO와 RTO 24시간은 목표입니다.",
+        ],
+      },
+    ],
+    outcomes: [
+      { value: "308 / 200", label: "외부 HTTP 리다이렉트 및 HTTPS 응답" },
+      { value: "DB 4개", label: "AWS PostgreSQL 복원" },
+      { value: "Synced / Healthy", label: "Argo CD 애플리케이션 상태 확인" },
+    ],
+  },
+  {
+    slug: "groupware",
+    no: "02",
+    kind: "회사 프로젝트 · Enterprise Platform",
     title: "사내 그룹웨어 플랫폼",
     subtitle: "MSA 기반 그룹웨어 플랫폼 설계부터 배포까지",
     period: "2025.03 — 2026.08",
@@ -168,8 +232,8 @@ export const projects: Project[] = [
   },
   {
     slug: "asset-management",
-    no: "02",
-    kind: "Solo Enterprise",
+    no: "03",
+    kind: "회사 프로젝트 · Solo Enterprise",
     title: "사내 자산 관리 시스템",
     subtitle: "엑셀 프로세스를 자산 중심 시스템으로",
     period: "2024.09 — 2025.02",
@@ -239,8 +303,8 @@ export const projects: Project[] = [
   },
   {
     slug: "poo-diary",
-    no: "03",
-    kind: "Solo MVP",
+    no: "04",
+    kind: "개인 프로젝트 · MVP",
     title: "Poo Diary",
     subtitle: "식생활과 배변 패턴의 상관관계를 추적하는 PWA",
     period: "2026.08 — 운영 중",
