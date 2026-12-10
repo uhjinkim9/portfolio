@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  Activity,
   ArrowDown,
   ArrowUpRight,
   Database,
@@ -19,6 +20,9 @@ const skills = [
   "Argo CD",
   "GitHub Actions",
   "Terraform (전환 중)",
+  "Prometheus",
+  "Grafana",
+  "Alertmanager",
   "HAProxy",
   "Traefik",
   "Linux / systemd",
@@ -46,7 +50,7 @@ export default function Home() {
             </h1>
             <p className="mt-9 max-w-2xl text-lg font-medium leading-8 text-black/65 md:text-xl">
               백엔드 개발 경험을 바탕으로 배포와 운영을 설계하는 김어진입니다.
-              개인 서비스를 AWS k3s로 이전하고 GitOps 배포 흐름을 구성했습니다.
+              개인 서비스를 AWS k3s로 이전하고, GitOps 배포와 모니터링·알림 환경을 직접 구성했습니다.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <a
@@ -60,7 +64,7 @@ export default function Home() {
           <aside className="mt-16 border-t-2 border-ink lg:mt-0">
             <div className="mercury-portrait" aria-hidden="true" />
             {[
-              ["LATEST", "Mercury Lab 개인 서비스 AWS 이전"],
+              ["LATEST", "모니터링·알림 구축, 12.09 장애 복구 훈련"],
               ["FOCUS", "Cloud · GitOps · Reliability"],
               ["EMAIL", "uhjinkim9@gmail.com"],
             ].map(([k, v]) => (
@@ -93,13 +97,13 @@ export default function Home() {
           <div>
             <p className="text-[1.6rem] font-bold leading-[1.45] tracking-tight md:text-[2.55rem] md:leading-[1.35]">
               배포 경로와 데이터 전환 순서를 설계하고,
-              <span className="text-ember"> 실제 응답과 동기화 상태</span>로 결과를 확인합니다.
+              <span className="text-ember"> 실제 응답과 알림 수신</span>으로 결과를 확인합니다.
             </p>
             <div className="mt-16 grid gap-px bg-white/15 sm:grid-cols-3">
               {[
                 ["AWS k3s", "개인 서비스 클라우드 이전"],
                 ["GitOps", "GitHub Actions · Argo CD"],
-                ["DB 4개", "PostgreSQL 복원 확인"],
+                ["8 / 8", "가용성 프로브 · 전부 UP"],
               ].map(([n, t]) => (
                 <div key={t} className="bg-ink py-7 sm:px-6">
                   <strong className="block text-3xl text-ember">{n}</strong>
@@ -272,13 +276,13 @@ export default function Home() {
           <h2 className="mt-5 max-w-3xl text-[1.9rem] font-black tracking-tight md:text-[3.2rem]">
             인프라 설계부터 배포 검증까지
           </h2>
-          <div className="mt-16 grid border-l border-t border-line md:grid-cols-3">
+          <div className="mt-16 grid border-l border-t border-line md:grid-cols-2 xl:grid-cols-4">
             {[
               [
                 Database,
                 "01",
                 "데이터 이전과 복구",
-                "PostgreSQL을 선복원하고 기존 앱의 쓰기를 확인했습니다. 백업·복구와 장애 알림의 검증 범위를 정리하고 있습니다.",
+                "PostgreSQL을 선복원해 기존 앱의 쓰기를 확인하고, age 암호화·R2 백업의 격리 복구를 검증했습니다.",
               ],
               [
                 Layers3,
@@ -287,10 +291,16 @@ export default function Home() {
                 "GitHub Actions의 이미지 빌드부터 Helm 태그 갱신과 Argo CD 동기화까지 배포 흐름을 구성했습니다.",
               ],
               [
-                ServerCog,
+                Activity,
                 "03",
+                "관측과 알림",
+                "Prometheus·Grafana·Alertmanager·Blackbox를 직접 구축하고, 5개 서비스 HTTPS 프로브와 Discord 알림을 장애 주입으로 검증했습니다.",
+              ],
+              [
+                ServerCog,
+                "04",
                 "클라우드 네트워크",
-                "Public Bastion과 Private k3s의 진입 경로를 구성하고, AWS 리소스를 Terraform으로 전환하고 있습니다.",
+                "Public Bastion과 Private k3s의 진입 경로를 구성하고, AWS 리소스를 Terraform으로 옮기고 있습니다.",
               ],
             ].map(([Icon, no, title, desc]) => {
               const C = Icon as typeof Database;

@@ -34,16 +34,29 @@ export const projects: Project[] = [
     kind: "개인 프로젝트 · Cloud & DevOps",
     title: "개인 서비스 AWS k3s 이전",
     subtitle: "NHN Cloud에서 AWS로 데이터와 배포 환경을 이전",
-    period: "2026 · 11.26 기준",
+    period: "2026 · 12.10 기준",
     team: "1명",
-    role: "인프라 설계 · DB 이전 · GitOps 구성",
-    metric: "DB 4개",
-    metricLabel: "AWS PostgreSQL 복원 및 기존 앱에서 데이터 수정 확인",
+    role: "인프라 설계 · DB 이전 · GitOps · 관측 구축",
+    metric: "190초",
+    metricLabel: "장애 주입부터 알림 발생까지 실측 (2026-12-09)",
     description:
-      "Private k3s의 외부 진입 경로를 구성하고 PostgreSQL을 먼저 이전했습니다. GitHub Actions와 Argo CD로 배포 흐름을 정비했으며, Terraform 전환과 백업·복구 검증을 이어가고 있습니다.",
-    tags: ["AWS", "k3s", "HAProxy", "Traefik", "Argo CD", "GitHub Actions", "PostgreSQL", "Terraform"],
+      "Private k3s의 외부 진입 경로를 구성하고 PostgreSQL을 먼저 이전했습니다. GitHub Actions와 Argo CD로 배포 흐름을 정비하고, Terraform state 백업·복구 검증과 모니터링·알림 스택 구축까지 맡았습니다.",
+    tags: [
+      "AWS",
+      "k3s",
+      "HAProxy",
+      "Traefik",
+      "Argo CD",
+      "GitHub Actions",
+      "PostgreSQL",
+      "Terraform",
+      "Prometheus",
+      "Grafana",
+      "Alertmanager",
+      "Blackbox Exporter",
+    ],
     summary:
-      "Mercury Lab 개인 서비스를 NHN Cloud에서 AWS k3s로 이전한 프로젝트입니다. 비용과 운영 복잡도를 고려해 Public Bastion, Private k3s, 통합 PostgreSQL을 선택했습니다. 서비스 연속성을 목표로 전환 순서를 설계했습니다.",
+      "Mercury Lab 개인 서비스를 NHN Cloud에서 AWS k3s로 이전한 프로젝트입니다. 비용과 운영 복잡도를 고려해 Public Bastion, Private k3s, 통합 PostgreSQL을 선택했고, 이후 전용 ARM64 모니터링 호스트에 Prometheus·Grafana·Alertmanager·Blackbox 스택을 올려 5개 서비스의 HTTPS 가용성을 감시합니다.",
     sections: [
       {
         eyebrow: "Network",
@@ -51,6 +64,11 @@ export const projects: Project[] = [
         body: [
           "Public Bastion의 HAProxy가 TCP 80/443을 Private k3s의 Traefik으로 전달합니다. 앱은 IngressRoute, cert-manager의 HTTP-01 solver는 traefik IngressClass를 지정한 일반 Ingress를 사용했습니다.",
           "ALB와 DB HA 클러스터는 개인 서비스 규모에 따른 비용과 운영 부담을 고려해 보류했습니다. 외부에서 HTTP 308 리다이렉트와 HTTPS 200 응답을 확인했습니다.",
+        ],
+        bullets: [
+          "Public Bastion HAProxy → Private k3s Traefik으로 TCP 80/443 전달",
+          "앱은 IngressRoute, cert-manager HTTP-01 solver는 일반 Ingress 사용",
+          "외부에서 HTTP 308 리다이렉트와 HTTPS 200 응답 확인",
         ],
       },
       {
@@ -60,6 +78,11 @@ export const projects: Project[] = [
           "AWS PostgreSQL 18.6에 DB 4개를 복원했습니다. autossh와 systemd로 임시 SSH 브리지를 구성해 NHN에서 실행 중인 앱이 AWS DB를 사용하도록 연결하고 실제 데이터 수정까지 확인했습니다.",
           "AWS 앱 사전 배포, hosts 및 curl --resolve 검증, DNS 전환, 안정화 후 임시 브리지 정리 순으로 전환을 계획했습니다. 서비스 이전을 완료했으며 실제 중단 시간은 측정하지 않았습니다.",
         ],
+        bullets: [
+          "AWS PostgreSQL 18.6에 DB 4개 복원",
+          "autossh·systemd 임시 SSH 브리지로 기존 앱이 AWS DB를 사용",
+          "DNS 전환 후 임시 브리지 정리, 중단 시간은 미측정",
+        ],
       },
       {
         eyebrow: "GitOps",
@@ -68,28 +91,69 @@ export const projects: Project[] = [
           "App-of-Apps를 구성하고 일부 OutOfSync 항목은 Diff를 검토한 뒤 수동으로 동기화했습니다. 이후 GitOps 브랜치를 main으로 통합하고 Root 및 자식 Application 8개의 Synced / Healthy 상태를 확인했습니다.",
           "GitHub Actions가 빌드한 GHCR 이미지의 태그를 Helm values에 반영하면 Argo CD가 변경을 동기화하는 흐름을 구성했습니다. Keycloak은 JDBC_PING과 mTLS 로그, ISPN 채널 및 단일 노드 클러스터 초기화를 확인했습니다.",
         ],
-      },
-      {
-        eyebrow: "IaC · 진행 중",
-        title: "수동 구성한 AWS 리소스를 Terraform으로 옮기다",
-        body: [
-          "bootstrap과 environments/prod를 분리하고 VPC, 서브넷, 라우팅, 보안 그룹, VPC Endpoint, Bastion EC2를 관리 대상으로 정리했습니다.",
-          "기존 리소스의 import, state 관리, drift 해소 및 무변경 plan 확인은 후속 작업입니다.",
+        bullets: [
+          "App-of-Apps 구성, Root와 자식 Application 8개 Synced / Healthy",
+          "GHCR 태그 → Helm values → Argo CD 동기화 흐름",
+          "Keycloak JDBC_PING·mTLS 로그와 클러스터 초기화 확인",
         ],
       },
       {
-        eyebrow: "Recovery · 검증 예정",
-        title: "PostgreSQL 백업과 장애 알림 절차를 설계하다",
+        eyebrow: "IaC",
+        title: "수동 구성한 AWS 리소스를 Terraform으로 옮기다",
         body: [
-          "pg_dump와 pg_dumpall로 데이터와 전역 객체를 백업하고 Cloudflare R2에 암호화 보관하는 복구 절차를 문서화했습니다. systemd OnFailure에서 Python 스크립트를 통해 Discord로 알리는 흐름을 설계했습니다.",
-          "예약 실행, R2 업로드, 실패 알림 수신과 격리 환경 복원을 검증할 예정입니다. RPO와 RTO 24시간은 목표입니다.",
+          "bootstrap과 environments/prod를 분리하고, VPC·서브넷·라우팅·보안 그룹·VPC Endpoint·Bastion EC2를 관리 대상으로 정리했습니다. Bootstrap은 S3 백엔드 리소스 6개를 생성하고 보안 설정을 AWS API로 확인했습니다.",
+          "운영 리소스는 import block으로 편입 대상을 먼저 정의했지만, Production 백엔드 초기화와 실제 import는 아직 실행하지 않았습니다. 편입 전후 리소스 생성·변경·삭제 0건을 합격 기준으로 세우고, 확인되지 않은 상태로는 진행하지 않습니다.",
+        ],
+        bullets: [
+          "Bootstrap S3 백엔드 6개 리소스 생성 · 보안 설정 API 확인",
+          "prod VPC·서브넷·라우팅·SG·VPC Endpoint·Bastion을 관리 대상으로 정리",
+          "VPC import block 정의 후에도 실제 편입은 보류",
+        ],
+      },
+      {
+        eyebrow: "Recovery · 12.04",
+        title: "age 암호화와 R2 백업으로 state 복구를 확인하다",
+        body: [
+          "Terraform state를 age로 암호화해 Cloudflare R2에 조건부 업로드하고, 다시 내려받아 Terraform 루트 밖 격리 디렉터리에서 복호화했습니다. 원본과 복구본의 SHA-256, lineage, serial, 관리 주소 6개가 모두 일치했습니다.",
+          "검증 범위는 같은 워크스테이션에서의 1회 백업·복구입니다. 워크스테이션 전체 유실 DR과 PostgreSQL·k3s 데이터 백업은 이번 범위가 아니어서 별도 과제로 남겼습니다.",
+        ],
+        bullets: [
+          "암호화·업로드·격리 복구·정리 절차를 runbook으로 기록",
+          "age 암호화 → R2 업로드 → 격리 복호화 → 해시·lineage·serial 대조",
+          "원본 state와 저장 plan은 변경 없이 보존, 임시 평문 정리",
+        ],
+      },
+      {
+        eyebrow: "Observability · 12.09",
+        title: "ARM64 EC2에 관측 스택을 세우고 5개 서비스를 감시하다",
+        body: [
+          "전용 Ubuntu 24.04 ARM64 인스턴스를 Terraform으로 만들고, Docker Compose로 Prometheus·Grafana·Alertmanager·Blackbox Exporter를 올렸습니다. Grafana는 호스트 루프백에만 열고 Bastion을 거쳐 접근합니다.",
+          "Self 메트릭 3개와 공개 HTTPS 경로 5개를 60초 간격으로 수집하고 30초마다 규칙을 평가합니다. 2GiB 호스트 예산에 맞춰 3일·2GiB 보존으로 제한했고, 대시보드 2개는 JSON provisioning으로 관리합니다.",
+        ],
+        bullets: [
+          "Argo CD · 씀씀이표 · Poo Diary · Accounts(OIDC) · Headlamp HTTPS 프로브",
+          "Redirect 미추적·TLS 검증 활성, 자격 증명 없이 응답 계약만 확인",
+          "가용성·스택 상태 대시보드 2개를 코드로 관리",
+        ],
+      },
+      {
+        eyebrow: "Alerting · 장애 복구 훈련",
+        title: "장애를 주입해 감지·알림·복구 시간을 재다",
+        body: [
+          "Prometheus 규칙으로 평가하고 Alertmanager의 Discord receiver로 알리는 경로를 구성했습니다. 규칙은 promtool 단위 테스트로 정상·일시 실패·지속 실패·복구·수집 실패·TLS 경고 중복 차단까지 확인했습니다.",
+          "2026-12-09 20:19–20:24에 테스트 엔드포인트만 503으로 바꿔 장애를 주입했습니다. 첫 실패 프로브는 58.5초, 알림 Firing은 190.1초, 복구 후 Resolved는 48.1초에 관측됐고 Discord 실제 수신도 확인했습니다.",
+        ],
+        bullets: [
+          "Discord FIRING 20:22 · RESOLVED 20:24 수신, 발송 2건·실패 0건",
+          "훈련 후 임시 타깃·컨테이너 정리, 기존 8개 타깃 모두 UP 확인",
+          "단일 EC2와 Bastion NAT 의존은 남은 위험으로 기록",
         ],
       },
     ],
     outcomes: [
-      { value: "308 / 200", label: "외부 HTTP 리다이렉트 및 HTTPS 응답" },
       { value: "DB 4개", label: "AWS PostgreSQL 복원" },
-      { value: "Synced / Healthy", label: "Argo CD 애플리케이션 상태 확인" },
+      { value: "8 / 8", label: "모니터링 타깃 UP" },
+      { value: "격리 복구", label: "R2 state 복구 검증" },
     ],
   },
   {
@@ -401,11 +465,11 @@ export const projects: Project[] = [
 export const otherExperiences = [
   {
     no: "A",
-    kind: "Solo Product · 2026.09",
+    kind: "Solo Product · 2026.09 — 운영 중",
     title: "공유 가계부",
     description:
-      "가계를 워크스페이스 단위로 구성해 구성원이 수입과 지출을 함께 관리하는 웹 애플리케이션입니다. 결제수단·카테고리별 지출 등록과 리포트를 구현했으며, 실제 사용을 통해 신용카드 할인·적립 조건에 대응하는 방법을 검증하고 있습니다.",
-    tags: ["Next.js", "NestJS", "PostgreSQL", "Workspace"],
+      "가계를 워크스페이스 단위로 구성해 구성원이 수입과 지출을 함께 관리하는 웹 애플리케이션입니다. 결제수단·카테고리별 지출과 정기 지출, 카드 실적 목표에 이어 저축 관리(월 이체액·만기·영업일 이월)와 저축 리포트를 구현했고, 실제 사용을 통해 신용카드 할인·적립 조건에 대응하는 방법을 검증하고 있습니다.",
+    tags: ["Next.js", "NestJS", "PostgreSQL", "Workspace", "PWA"],
     href: "https://household-budget.mercury-lab.uk/",
     hrefLabel: "서비스 바로가기",
   },

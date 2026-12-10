@@ -2,7 +2,7 @@
 
 > 백엔드 개발 경험을 바탕으로 클라우드 인프라와 배포 흐름을 설계하는 DevOps 지원자 김어진입니다.
 
-대표 개인 프로젝트는 Mercury Lab의 NHN Cloud → AWS k3s 이전입니다. Private k3s의 진입 경로를 구성하고 PostgreSQL DB 4개를 복원한 뒤 기존 앱의 데이터 쓰기를 확인했습니다. GitHub Actions와 Argo CD로 GitOps 배포 흐름을 구성했습니다. Terraform 전환은 진행 중이며, 백업·복구 및 장애 알림은 설계와 검증 범위를 구분해 기록했습니다.
+대표 개인 프로젝트는 Mercury Lab의 NHN Cloud → AWS k3s 이전입니다. Private k3s의 진입 경로를 구성하고 PostgreSQL DB 4개를 복원한 뒤 기존 앱의 데이터 쓰기를 확인했습니다. GitHub Actions와 Argo CD로 GitOps 배포 흐름을 구성했고, Terraform state를 age로 암호화해 Cloudflare R2에 백업한 뒤 격리 환경에서 복구를 검증했습니다. 2026년 12월에는 전용 ARM64 EC2에 Prometheus·Grafana·Alertmanager·Blackbox 스택을 올려 5개 서비스의 HTTPS 가용성을 감시하고, 장애 주입으로 알림과 복구 시간까지 확인했습니다. (기준일 2026.12.10)
 
 현업 담당자의 언어를 비즈니스 로직과 데이터 모델로 전환하는 과정부터 프론트엔드, API, 인프라 및 배포까지 제품의 전 과정을 경험해 왔습니다.
 
@@ -19,6 +19,20 @@
 - **0 to 1 실행:** 기획과 UI부터 API, 인프라 및 배포 파이프라인까지 제품의 전체 흐름을 주도적으로 완성합니다.
 
 ## 주요 프로젝트
+
+### 개인 서비스 AWS k3s 이전
+
+NHN Cloud에서 운영하던 개인 서비스를 AWS k3s로 옮기고, 백업·관측까지 확장한 개인 프로젝트입니다.
+
+- Public Bastion의 HAProxy → Private k3s Traefik 진입 경로 구성, HTTP 308 / HTTPS 200 응답 확인
+- AWS PostgreSQL 18.6에 DB 4개 복원, 기존 앱의 실제 데이터 쓰기까지 확인
+- GitHub Actions · GHCR · Helm · Argo CD 배포 흐름, Root 및 자식 Application 8개 Synced / Healthy 확인
+- Terraform Bootstrap으로 S3 백엔드 리소스 6개 생성, 보안 설정을 AWS API로 확인
+- Terraform state를 age로 암호화해 Cloudflare R2에 업로드하고, 격리 디렉터리에서 복호화해 SHA-256 · lineage · serial · 6개 관리 주소 대조
+- 전용 Ubuntu 24.04 ARM64 EC2에 Prometheus · Grafana · Alertmanager · Blackbox 스택을 Docker Compose로 구축
+- Self 메트릭 3개 + 공개 HTTPS 5개를 60초 주기로 수집, Grafana 대시보드 2개를 JSON provisioning으로 관리
+- Prometheus 규칙 · Alertmanager Discord 알림 구성, 장애 주입으로 첫 실패 프로브 58.5초 · Firing 190.1초 · Resolved 48.1초 관측
+- Production 리소스는 import block으로 편입 대상을 정의했고, 백엔드 초기화와 실제 import는 진행 전 단계
 
 ### 사내 그룹웨어 플랫폼
 
@@ -59,7 +73,7 @@
 
 ### 그 외 경험
 
-- **공유 가계부:** 가계 구성원이 수입과 지출을 함께 관리하고, `OWNER`·`MEMBER`·`VIEWER` 역할별 접근 범위를 구분한 개인 프로젝트. 직접 제작한 캘린더 라이브러리를 적용했으며 현재 소수의 지인이 사용 중 — [서비스 바로가기](https://household-budget.mercury-lab.uk/)
+- **공유 가계부:** 가계 구성원이 수입과 지출을 함께 관리하고, `OWNER`·`MEMBER`·`VIEWER` 역할별 접근 범위를 구분한 개인 프로젝트. 정기 지출·카드 실적 관리에 이어 저축 관리(월 이체액·만기·영업일 이월)와 저축 리포트를 구현했고, 직접 제작한 캘린더 라이브러리를 적용했으며 현재 소수의 지인이 사용 중 — [서비스 바로가기](https://household-budget.mercury-lab.uk/)
 - **개인 프로젝트 통합 로그인:** 개인 실험 프로젝트를 `Mercury Lab`으로 브랜딩하고, `mercury-lab.uk` 도메인에 배포한 서비스들을 하나의 계정으로 이용할 수 있도록 Keycloak 중앙 인증 체계를 설계 및 1차 구현. Authorization Code + PKCE 기반 인증, HttpOnly 쿠키 갱신, 기존 계정 연결과 단계적 전환 전략을 구성했으며 운영 검증 진행 중
 - **한국형 React 캘린더 라이브러리:** 반응형 UI, 반복 일정과 다중 캘린더 보기를 지원하고 한국 공휴일 데이터 API 키를 이용해 공휴일을 조회·표시할 수 있는 `calendar-mercury-lab`을 제작해 npm에 배포. 공유 가계부에 적용해 실제 서비스에서 사용 중 — [npm 패키지 바로가기](https://www.npmjs.com/package/calendar-mercury-lab)
 
@@ -70,7 +84,7 @@
 | Frontend | Next.js, React, TypeScript, Tailwind CSS, TanStack Query |
 | Backend | NestJS, Node.js, Java, TypeORM |
 | Database | MariaDB, PostgreSQL |
-| Infra & DevOps | Docker, Kubernetes, k3s, RabbitMQ, Jenkins, ArgoCD, GitHub Actions, NHN Cloud |
+| Infra & DevOps | Docker, Kubernetes, k3s, Terraform, RabbitMQ, Jenkins, ArgoCD, GitHub Actions, Prometheus, Grafana, Alertmanager, NHN Cloud, AWS |
 | Collaboration | Git, GitHub, Figma, AI-assisted Development |
 
 ## 포트폴리오 웹 기술 구성
