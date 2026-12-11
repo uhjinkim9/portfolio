@@ -4,6 +4,8 @@ import {
   ArrowDown,
   ArrowUpRight,
   Database,
+  Download,
+  BookOpen,
   Github,
   Layers3,
   Mail,
@@ -11,14 +13,16 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Header } from "@/components/header";
-import { otherExperiences, projects } from "@/lib/projects";
+import { featuredProjects } from "@/lib/projects";
 
 const skills = [
   "AWS",
   "Kubernetes / k3s",
   "Argo CD",
   "GitHub Actions",
-  "Terraform (전환 중)",
+  "Terraform",
+  "Prometheus",
+  "Grafana",
   "HAProxy",
   "Traefik",
   "Linux / systemd",
@@ -38,15 +42,15 @@ export default function Home() {
         <div className="absolute inset-y-0 right-0 hidden w-[38%] border-l border-line fine-grid lg:block" />
         <div className="container-grid relative grid min-h-[calc(100vh-64px)] items-center py-20 lg:grid-cols-[1fr_360px] lg:gap-20">
           <div>
-            <div className="eyebrow mb-9">DevOps Portfolio · Seoul</div>
+            <div className="eyebrow mb-9">DevOps / Infrastructure Operations Engineer</div>
             <h1 className="max-w-5xl text-[clamp(2.65rem,6.8vw,6.65rem)] font-black leading-[.94] tracking-[-.055em]">
-              서비스를 배포하고,
+              서비스를 만드는 일에서,
               <br />
-              <span className="text-ember">운영을 설계합니다.</span>
+              <span className="text-ember">서비스의 기반을 다지는 일로.</span>
             </h1>
             <p className="mt-9 max-w-2xl text-lg font-medium leading-8 text-black/65 md:text-xl">
-              백엔드 개발 경험을 바탕으로 배포와 운영을 설계하는 김어진입니다.
-              개인 서비스를 AWS k3s로 이전하고 GitOps 배포 흐름을 구성했습니다.
+              백엔드 개발 실무 2년(2024.09–2026.09)을 경험한 김어진입니다.
+              Mercury Lab에서 개인 서비스를 운영하며 자원과 환경에 맞는 인프라를 설계합니다.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <a
@@ -55,12 +59,15 @@ export default function Home() {
               >
                 프로젝트 보기 <ArrowDown size={17} />
               </a>
+              <a href="/kim-eojin-portfolio.pdf" download="김어진-포트폴리오.pdf" className="flex items-center gap-3 border border-ink px-6 py-4 text-sm font-bold hover:bg-ink hover:text-white">
+                PDF 다운로드 <Download size={17} />
+              </a>
             </div>
           </div>
           <aside className="mt-16 border-t-2 border-ink lg:mt-0">
             <div className="mercury-portrait" aria-hidden="true" />
             {[
-              ["LATEST", "Mercury Lab 개인 서비스 AWS 이전"],
+              ["LATEST", "Mercury Lab 독립 모니터링 구축"],
               ["FOCUS", "Cloud · GitOps · Reliability"],
               ["EMAIL", "uhjinkim9@gmail.com"],
             ].map(([k, v]) => (
@@ -86,7 +93,7 @@ export default function Home() {
           <div>
             <div className="eyebrow">About</div>
             <p className="mt-5 max-w-xs text-sm leading-7 text-white/50">
-              회사에서는 애플리케이션 개발과 가오픈 배포를 경험했고,
+              회사에서는 애플리케이션 개발과 운영 배포를 경험했고,
               개인 프로젝트에서는 네트워크와 데이터 이전까지 직접 맡았습니다.
             </p>
           </div>
@@ -95,11 +102,12 @@ export default function Home() {
               배포 경로와 데이터 전환 순서를 설계하고,
               <span className="text-ember"> 실제 응답과 동기화 상태</span>로 결과를 확인합니다.
             </p>
-            <div className="mt-16 grid gap-px bg-white/15 sm:grid-cols-3">
+            <div className="mt-16 grid gap-px bg-white/15 sm:grid-cols-2">
               {[
-                ["AWS k3s", "개인 서비스 클라우드 이전"],
-                ["GitOps", "GitHub Actions · Argo CD"],
-                ["DB 4개", "PostgreSQL 복원 확인"],
+                ["2년의 개발 실무", "MSA 구조 개선과 Kubernetes 배포"],
+                ["Cloud Migration", "NHN Cloud → AWS 단계적 전환"],
+                ["IaC & Data Protection", "Terraform Plan 검증과 PostgreSQL 복원"],
+                ["Observability", "독립 모니터링과 장애 알림 검증"],
               ].map(([n, t]) => (
                 <div key={t} className="bg-ink py-7 sm:px-6">
                   <strong className="block text-3xl text-ember">{n}</strong>
@@ -125,7 +133,7 @@ export default function Home() {
             </span>
           </div>
           <div className="space-y-20 md:space-y-28">
-            {projects.map((p, i) => (
+            {featuredProjects.map((p, i) => (
               <article
                 key={p.no}
                 className="project-card grid gap-8 lg:grid-cols-12 lg:gap-12"
@@ -199,66 +207,13 @@ export default function Home() {
             ))}
           </div>
 
-          <section className="mt-24 border-t-2 border-ink md:mt-32">
-            <div className="flex items-end justify-between border-b border-line py-5">
-              <div>
-                <p className="text-xs font-black uppercase tracking-[.14em] text-ember">
-                  Other Experience
-                </p>
-                <h3 className="mt-2 text-2xl font-black tracking-tight">
-                  그 외
-                </h3>
-              </div>
-              <span className="hidden text-xs font-bold text-black/35 sm:block">
-                Products &amp; Systems
-              </span>
-            </div>
-
-            <div>
-              {otherExperiences.map((experience) => (
-                <article
-                  key={experience.no}
-                  className="group grid gap-4 border-b border-line py-6 transition-colors hover:bg-white sm:grid-cols-[48px_1fr] sm:px-4 lg:grid-cols-[48px_240px_1fr_auto] lg:items-center lg:gap-7"
-                >
-                  <span className="text-xs font-black text-ember">
-                    {experience.no}
-                  </span>
-                  <div>
-                    <p className="whitespace-nowrap text-[10px] font-black uppercase tracking-[.12em] text-black/35">
-                      {experience.kind}
-                    </p>
-                    <h4 className="mt-1 text-lg font-black tracking-tight">
-                      {experience.title}
-                    </h4>
-                  </div>
-                  <p className="text-sm leading-6 text-black/60 sm:col-start-2 lg:col-start-auto">
-                    {experience.description}
-                  </p>
-                  <div className="flex flex-col items-start gap-3 sm:col-start-2 lg:col-start-auto lg:max-w-[260px] lg:items-end">
-                    <div className="flex flex-wrap gap-1.5 lg:justify-end">
-                      {experience.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="border border-line bg-paper px-2 py-1 text-[10px] font-bold text-black/55"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    {experience.href && (
-                      <a
-                        href={experience.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-black text-ember underline decoration-1 underline-offset-4"
-                      >
-                        {experience.hrefLabel} <ArrowUpRight size={13} />
-                      </a>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
+          <section className="mt-24 border-t-2 border-ink pt-8">
+            <div className="eyebrow">Next Step</div>
+            <h3 className="mt-4 text-2xl font-black">구축 이후에도, 운영하며 배우고 있습니다.</h3>
+            <ul className="mt-5 list-disc space-y-2 pl-5 text-black/65">
+              <li>기존 AWS 리소스의 Terraform 편입 계속 진행</li>
+              <li>Ansible을 통한 서버 설정 관리</li>
+            </ul>
           </section>
         </div>
       </section>
@@ -278,7 +233,7 @@ export default function Home() {
                 Database,
                 "01",
                 "데이터 이전과 복구",
-                "PostgreSQL을 선복원하고 기존 앱의 쓰기를 확인했습니다. 백업·복구와 장애 알림의 검증 범위를 정리하고 있습니다.",
+                "PostgreSQL을 선복원하고 기존 앱의 쓰기를 확인했습니다. R2 백업을 격리 환경에서 복원해 테이블과 행 수를 확인했습니다.",
               ],
               [
                 Layers3,
@@ -289,8 +244,8 @@ export default function Home() {
               [
                 ServerCog,
                 "03",
-                "클라우드 네트워크",
-                "Public Bastion과 Private k3s의 진입 경로를 구성하고, AWS 리소스를 Terraform으로 전환하고 있습니다.",
+                "독립 모니터링",
+                "별도 EC2에서 장애·복구 알림과 짧은 장애의 알림 억제 정책을 검증했습니다.",
               ],
             ].map(([Icon, no, title, desc]) => {
               const C = Icon as typeof Database;
@@ -358,12 +313,15 @@ export default function Home() {
             >
               <Github size={18} /> GitHub
             </a>
+            <a href="https://blog.naver.com/rtqa" target="_blank" rel="noreferrer" className="flex items-center gap-3 border border-white/60 px-6 py-4 font-bold">
+              <BookOpen size={18} /> 운영 기록 블로그
+            </a>
           </div>
         </div>
       </section>
       <footer className="bg-ink py-7 text-white">
         <div className="container-grid flex flex-col justify-between gap-3 text-xs text-white/40 sm:flex-row">
-          <span>© 2026 Kim Eojin. All rights reserved.</span>
+          <span>© 2026 Kim Uhjin. All rights reserved.</span>
           <span>Built with Next.js & TypeScript</span>
         </div>
       </footer>

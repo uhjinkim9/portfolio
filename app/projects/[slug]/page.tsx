@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { notFound } from "next/navigation";
-import { getProject, projects } from "@/lib/projects";
+import { featuredProjects, getProject, projects } from "@/lib/projects";
 
 type Props = { params: { slug: string } };
 
@@ -20,8 +20,8 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function ProjectDetail({ params }: Props) {
   const project = getProject(params.slug);
   if (!project) notFound();
-  const index = projects.findIndex(({ slug }) => slug === project.slug);
-  const next = projects[(index + 1) % projects.length];
+  const featuredIndex = featuredProjects.findIndex(({ slug }) => slug === project.slug);
+  const next = featuredProjects[(featuredIndex + 1) % featuredProjects.length];
 
   return (
     <main className="min-h-screen bg-paper">

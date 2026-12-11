@@ -11,7 +11,7 @@ const noto = Noto_Sans_KR({
 export const metadata: Metadata = {
   title: "김어진 | DevOps Portfolio",
   description:
-    "AWS k3s 이전, GitOps 배포, PostgreSQL 데이터 이전 경험을 담은 김어진의 DevOps 포트폴리오",
+    "사내 시스템 운영 배포와 Mercury Lab의 AWS 이전, 데이터 보호, Terraform, 모니터링 경험을 담은 김어진의 DevOps 포트폴리오",
   icons: {
     icon: "/icons/mercury-lab.png",
     shortcut: "/icons/mercury-lab.png",

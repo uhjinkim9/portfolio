@@ -1,3 +1,7 @@
+import { featuredProjects } from "./featured-projects";
+
+export { featuredProjects } from "./featured-projects";
+
 export type ProjectSection = {
   eyebrow: string;
   title: string;
@@ -27,209 +31,7 @@ export type Project = {
   outcomes: { value: string; label: string }[];
 };
 
-export const projects: Project[] = [
-  {
-    slug: "aws-k3s-migration",
-    no: "01",
-    kind: "개인 프로젝트 · Cloud & DevOps",
-    title: "개인 서비스 AWS k3s 이전",
-    subtitle: "NHN Cloud에서 AWS로 데이터와 배포 환경을 이전",
-    period: "2026 · 11.26 기준",
-    team: "1명",
-    role: "인프라 설계 · DB 이전 · GitOps 구성",
-    metric: "DB 4개",
-    metricLabel: "AWS PostgreSQL 복원 및 기존 앱에서 데이터 수정 확인",
-    description:
-      "Private k3s의 외부 진입 경로를 구성하고 PostgreSQL을 먼저 이전했습니다. GitHub Actions와 Argo CD로 배포 흐름을 정비했으며, Terraform 전환과 백업·복구 검증을 이어가고 있습니다.",
-    tags: ["AWS", "k3s", "HAProxy", "Traefik", "Argo CD", "GitHub Actions", "PostgreSQL", "Terraform"],
-    summary:
-      "Mercury Lab 개인 서비스를 NHN Cloud에서 AWS k3s로 이전한 프로젝트입니다. 비용과 운영 복잡도를 고려해 Public Bastion, Private k3s, 통합 PostgreSQL을 선택했습니다. 서비스 연속성을 목표로 전환 순서를 설계했습니다.",
-    sections: [
-      {
-        eyebrow: "Network",
-        title: "Public Bastion과 Private k3s의 역할을 나누다",
-        body: [
-          "Public Bastion의 HAProxy가 TCP 80/443을 Private k3s의 Traefik으로 전달합니다. 앱은 IngressRoute, cert-manager의 HTTP-01 solver는 traefik IngressClass를 지정한 일반 Ingress를 사용했습니다.",
-          "ALB와 DB HA 클러스터는 개인 서비스 규모에 따른 비용과 운영 부담을 고려해 보류했습니다. 외부에서 HTTP 308 리다이렉트와 HTTPS 200 응답을 확인했습니다.",
-        ],
-      },
-      {
-        eyebrow: "Migration",
-        title: "DB를 먼저 복원하고 기존 앱의 쓰기를 확인하다",
-        body: [
-          "AWS PostgreSQL 18.6에 DB 4개를 복원했습니다. autossh와 systemd로 임시 SSH 브리지를 구성해 NHN에서 실행 중인 앱이 AWS DB를 사용하도록 연결하고 실제 데이터 수정까지 확인했습니다.",
-          "AWS 앱 사전 배포, hosts 및 curl --resolve 검증, DNS 전환, 안정화 후 임시 브리지 정리 순으로 전환을 계획했습니다. 서비스 이전을 완료했으며 실제 중단 시간은 측정하지 않았습니다.",
-        ],
-      },
-      {
-        eyebrow: "GitOps",
-        title: "서비스 배포 상태를 Argo CD에서 확인하다",
-        body: [
-          "App-of-Apps를 구성하고 일부 OutOfSync 항목은 Diff를 검토한 뒤 수동으로 동기화했습니다. 이후 GitOps 브랜치를 main으로 통합하고 Root 및 자식 Application 8개의 Synced / Healthy 상태를 확인했습니다.",
-          "GitHub Actions가 빌드한 GHCR 이미지의 태그를 Helm values에 반영하면 Argo CD가 변경을 동기화하는 흐름을 구성했습니다. Keycloak은 JDBC_PING과 mTLS 로그, ISPN 채널 및 단일 노드 클러스터 초기화를 확인했습니다.",
-        ],
-      },
-      {
-        eyebrow: "IaC · 진행 중",
-        title: "수동 구성한 AWS 리소스를 Terraform으로 옮기다",
-        body: [
-          "bootstrap과 environments/prod를 분리하고 VPC, 서브넷, 라우팅, 보안 그룹, VPC Endpoint, Bastion EC2를 관리 대상으로 정리했습니다.",
-          "기존 리소스의 import, state 관리, drift 해소 및 무변경 plan 확인은 후속 작업입니다.",
-        ],
-      },
-      {
-        eyebrow: "Recovery · 검증 예정",
-        title: "PostgreSQL 백업과 장애 알림 절차를 설계하다",
-        body: [
-          "pg_dump와 pg_dumpall로 데이터와 전역 객체를 백업하고 Cloudflare R2에 암호화 보관하는 복구 절차를 문서화했습니다. systemd OnFailure에서 Python 스크립트를 통해 Discord로 알리는 흐름을 설계했습니다.",
-          "예약 실행, R2 업로드, 실패 알림 수신과 격리 환경 복원을 검증할 예정입니다. RPO와 RTO 24시간은 목표입니다.",
-        ],
-      },
-    ],
-    outcomes: [
-      { value: "308 / 200", label: "외부 HTTP 리다이렉트 및 HTTPS 응답" },
-      { value: "DB 4개", label: "AWS PostgreSQL 복원" },
-      { value: "Synced / Healthy", label: "Argo CD 애플리케이션 상태 확인" },
-    ],
-  },
-  {
-    slug: "groupware",
-    no: "02",
-    kind: "회사 프로젝트 · Enterprise Platform",
-    title: "사내 그룹웨어 플랫폼",
-    subtitle: "MSA 기반 그룹웨어 플랫폼 설계부터 배포까지",
-    period: "2025.03 — 2026.08",
-    team: "2–3명",
-    role: "기획 · 아키텍처 · 풀스택 · DevOps",
-    metric: "11→10",
-    metricLabel: "서비스 재구성으로 개발 환경 메모리 절감",
-    description:
-      "분산된 협업과 업무 관리 기능을 하나의 서비스로 통합했습니다. 서비스 경계를 재정의하고 RabbitMQ 비동기 처리, 근태·연차 자동 연동, GitOps 가오픈 배포까지 전 과정을 주도했습니다.",
-    tags: [
-      "Next.js",
-      "NestJS",
-      "TypeORM",
-      "MariaDB",
-      "RabbitMQ",
-      "Kubernetes",
-      "Jenkins",
-    ],
-    heroImage: "/images/gw-screen-design.png",
-    summary:
-      "분산된 협업과 업무 관리 기능을 하나의 서비스로 통합하도록 설계한 MSA 기반 그룹웨어 플랫폼입니다. 메일·전자결재·게시판 등 기본 기능에 근태·연차 프로세스를 연동하고, 필요한 솔루션의 공백에는 직접 MVP를 구축하며 구조 설계부터 배포까지 전 과정을 주도했습니다.",
-    sections: [
-      {
-        eyebrow: "Context",
-        title: "확장 가능한 그룹웨어를 처음부터 설계하다",
-        body: [
-          "메일, 게시판, 전자결재, 캘린더, 근태 등 서로 다른 업무 도메인을 하나의 플랫폼 안에서 일관되게 제공해야 했습니다.",
-          "기업별 데이터와 권한이 분리되는 멀티 테넌시 구조를 기반으로, 개발자에게는 찾기 쉬운 코드 구조를, 사용자에게는 학습이 적은 인터페이스를 목표로 삼았습니다.",
-        ],
-        bullets: [
-          "기획·설계·개발 리드 및 타사 서비스 분석을 통한 화면·기능 설계",
-          "Next.js·NestJS와 API Gateway 중심 MSA 구조",
-          "React Native 모바일 앱 AI 활용 0→1 구축",
-        ],
-        image: {
-          src: "/images/gw-screen-layout.png",
-          alt: "그룹웨어 초기 화면 레이아웃",
-          caption: "초기 홈 대시보드 화면 기획",
-        },
-      },
-      {
-        eyebrow: "Problem 01",
-        title: "이벤트 처리 모듈과 발행 모듈을 분리하다",
-        body: [
-          "낮은 결합도를 목표로 11개의 마이크로서비스를 구성했지만 개발 중 OutOfMemory와 CPU 사용량 증가로 기동이 멈추는 현상이 발생했습니다.",
-          "자원 모니터링과 로그를 확인한 뒤 유사 도메인 한 쌍을 통합해 서비스 수를 11개에서 10개로 조정하고, 서비스 구성과 DB 커넥션 구조를 함께 리팩터링했습니다. 낮은 결합도와 현실적으로 활용 가능한 자원의 한계를 함께 고려해야 한다는 점을 배웠습니다.",
-        ],
-        bullets: [
-          "유사 도메인 통합과 서비스 경계 재정의",
-          "서비스 구성 및 DB 커넥션 구조 점검·리팩터링",
-          "개발 환경의 메모리 부담과 응답 지연 완화",
-        ],
-        image: {
-          src: "/images/gw-architecture.png",
-          alt: "그룹웨어 MSA 아키텍처",
-          caption: "리소스 최적화 이후 서비스 아키텍처",
-        },
-      },
-      {
-        eyebrow: "Problem 02",
-        title: "메인 요청과 후처리 이벤트의 생명주기를 분리하다",
-        body: [
-          "메인 기능 트랜잭션에 푸시 알림과 메일 발송 로직이 동기적으로 묶여 있어 연동 지연이나 실패가 핵심 기능의 오류로 전파되고, 긴 발송 로직을 함수마다 재작성하는 중복이 발생했습니다.",
-          "Kafka와 RabbitMQ를 비교한 뒤 대규모 스트리밍보다 이벤트 라우팅이 중요한 프로젝트 특성에 맞춰 RabbitMQ를 선택했습니다. 각 서비스에는 이벤트 발행 모듈을, Notification 서비스에는 처리 모듈을 구성했습니다.",
-        ],
-        bullets: [
-          "이벤트 발행 모듈과 처리 모듈 분리",
-          "메인 API를 막지 않는 비동기 후처리",
-          "팀 공통 이벤트 발행 규칙과 재사용 구조 정립",
-        ],
-      },
-      {
-        eyebrow: "Domain",
-        title: "인사 담당자와 협업해 근태·연차 프로세스를 자동 연동하다",
-        body: [
-          "메일·전자결재·게시판에 더해 근태와 연차 업무를 하나의 플랫폼에서 처리할 수 있도록 인사 담당자와 협업했습니다.",
-          "연차·반차 반영 방식, 연차 차감 기준과 근태 인정 범위의 기본 규칙 및 예외 조건을 정리하고, 복잡한 예외를 흡수하는 정책 생성 프로세스와 비즈니스 로직을 설계했습니다. 프로세스에 따라 근태·연차 데이터가 그룹웨어에 자동 반영되도록 구현했습니다.",
-        ],
-        bullets: [
-          "인사 담당자 피드백 기반 요구사항 도출",
-          "연차·반차 및 근태 인정 범위의 기본·예외 규칙 정리",
-          "복잡한 예외 조건을 흡수하는 정책 생성 프로세스 설계",
-          "반복 수동 업무를 줄이는 그룹웨어 자동 연동",
-        ],
-      },
-      {
-        eyebrow: "0 to 1",
-        title: "외부 솔루션의 공백을 AI 활용 메신저 MVP로 대응하다",
-        body: [
-          "외부 메신저 솔루션 도입이 어려워져 사내 실시간 소통 기능을 별도로 마련해야 했습니다.",
-          "그룹웨어 안에서의 위치와 사용 흐름을 먼저 정하고 1:1 채팅, 파일 첨부, 클립보드 이미지 붙여넣기를 MVP 범위로 정의했습니다. AI 도구를 활용해 Node.js와 WebSocket 기반 기능을 구현하고 3일 안에 필요한 범위의 MVP를 완성했습니다.",
-        ],
-        bullets: [
-          "그룹웨어 내 메신저 화면 위치와 사용 흐름 설계",
-          "1:1 채팅·파일 첨부·클립보드 이미지 붙여넣기 구현",
-          "Node.js·WebSocket 기반 실시간 메신저 MVP",
-          "AI 도구를 활용해 3일 만에 요구사항 구현",
-        ],
-      },
-      {
-        eyebrow: "Cowork",
-        title: "AI를 쓰는 팀의 코드 정합성을 문서로 지키다",
-        body: [
-          "AI 도구 활용이 늘면서 팀원마다 다른 코드 패턴과 중복 함수·컴포넌트가 생성되기 시작했습니다.",
-          "폴더 구조, 컴포넌트 재사용 기준, API 호출 패턴과 커밋 규칙을 주제별 Markdown 문서로 명문화하고, 관련 문서의 경로와 참조 순서를 안내하는 인덱스를 구성했습니다. 프롬프트에는 인덱스 번호를 전달해 AI가 필요한 문서만 선택적으로 참고하도록 했습니다.",
-        ],
-        bullets: [
-          "주제별 가이드와 문서 경로를 체계화한 인덱스 구조",
-          "프롬프트 내 인덱스 기반 선택적 문서 참조",
-          "코드 패턴 일관성 확보와 중복 생성 억제",
-          "불필요한 컨텍스트 로딩을 줄여 토큰 사용 효율 개선",
-        ],
-      },
-      {
-        eyebrow: "Delivery",
-        title: "인프라팀 가이드를 바탕으로 GitOps 배포와 가오픈까지",
-        body: [
-          "완료된 기능이 검증 단계를 거쳐 가오픈 환경에 안정적으로 반영되도록 GitHub 브랜치 흐름을 정리했습니다.",
-          "인프라팀이 제공한 가이드에 따라 Helm 차트 기반 GitOps 배포 구성을 작성하고, development에서 통합한 기능을 stage에서 검증한 뒤 production에 반영했습니다. 브랜치 merge 후 Jenkins에서 빌드·이미지를 푸시하고 ArgoCD가 배포하는 흐름을 시스템에 적용했습니다.",
-        ],
-        bullets: [
-          "방화벽 등 기반 인프라 설정을 인프라팀과 협업",
-          "인프라팀 가이드에 따른 Helm 기반 GitOps 배포 구성",
-          "development → stage → production 브랜치 전략",
-          "AI 기반 오류 검증을 활용한 Kubernetes 가오픈 배포",
-        ],
-      },
-    ],
-    outcomes: [
-      { value: "11→10", label: "서비스 경계 재정의" },
-      { value: "3일", label: "메신저 MVP 0→1 구축" },
-      { value: "GitOps", label: "Kubernetes 가오픈 배포" },
-    ],
-  },
+const legacyProjects: Project[] = [
   {
     slug: "asset-management",
     no: "03",
@@ -429,6 +231,11 @@ export const otherExperiences = [
     href: "https://www.npmjs.com/package/calendar-mercury-lab",
     hrefLabel: "npm 패키지 바로가기",
   },
+];
+
+export const projects = [
+  ...featuredProjects,
+  ...legacyProjects,
 ];
 
 export function getProject(slug: string) {

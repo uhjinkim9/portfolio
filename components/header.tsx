@@ -17,7 +17,7 @@ export function Header() {
       <div className="container-grid flex h-16 items-center justify-between">
         <a href="/#top" className="group flex items-center gap-3 font-black tracking-tight">
           <span className="grid size-7 place-items-center bg-ink text-xs text-white transition-colors group-hover:bg-ember">K</span>
-          <span>KIM EOJIN</span>
+          <span>KIM UHJIN</span>
         </a>
         <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
           {links.map(([label, href]) => <a key={href} href={href} className="transition-colors hover:text-ember">{label}</a>)}

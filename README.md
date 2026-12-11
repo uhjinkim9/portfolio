@@ -2,7 +2,7 @@
 
 > 백엔드 개발 경험을 바탕으로 클라우드 인프라와 배포 흐름을 설계하는 DevOps 지원자 김어진입니다.
 
-대표 개인 프로젝트는 Mercury Lab의 NHN Cloud → AWS k3s 이전입니다. Private k3s의 진입 경로를 구성하고 PostgreSQL DB 4개를 복원한 뒤 기존 앱의 데이터 쓰기를 확인했습니다. GitHub Actions와 Argo CD로 GitOps 배포 흐름을 구성했습니다. Terraform 전환은 진행 중이며, 백업·복구 및 장애 알림은 설계와 검증 범위를 구분해 기록했습니다.
+대표 사례는 MSA 기반 사내 시스템 개발·운영 배포와 Mercury Lab 개인 인프라 운영입니다. Mercury Lab에서는 NHN Cloud에서 AWS k3s로 단계적으로 이전하고, PostgreSQL 외부 백업의 격리 복원과 독립 모니터링의 장애 알림을 검증했습니다. Terraform은 기존 VPC의 Import-only Plan까지 확인했으며 운영 리소스의 실제 Import는 후속 과제입니다.
 
 현업 담당자의 언어를 비즈니스 로직과 데이터 모델로 전환하는 과정부터 프론트엔드, API, 인프라 및 배포까지 제품의 전 과정을 경험해 왔습니다.
 
