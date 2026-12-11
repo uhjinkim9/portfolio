@@ -1,0 +1,83 @@
+.diagram {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+
+.vpc {
+  --gap: clamp(8px, 1.3cqi, 18px);
+  padding: var(--gap);
+  border: 2px solid #506e7e;
+  border-radius: 8px;
+  background: white;
+  color: #425f70;
+  font-size: clamp(14px, 1.85cqi, 22px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.subnets, .subnet {
+  display: grid;
+  gap: var(--gap);
+}
+
+.subnets {
+  margin-top: var(--gap);
+  text-align: center;
+}
+
+.subnet {
+  padding: var(--gap);
+  background: #e7eff3;
+  border: 1px solid #98afbb;
+  border-radius: 6px;
+  grid-template-rows: auto 1fr;
+  font-weight: 600;
+}
+
+.subnet span {
+  grid-column: 1 / -1;
+}
+
+.subnet > div {
+  display: grid;
+  align-content: center;
+  gap: .45em;
+  padding: .8em .3em;
+  border: 1px solid #506e7e;
+  border-radius: 6px;
+  background: white;
+  color: #213744;
+}
+
+.subnet .bastion {
+  background: #496776;
+  color: white;
+}
+
+.subnet small {
+  font-size: max(12px, .84em);
+  font-weight: 500;
+}
+
+@container (min-width: 380px) {
+  .subnet:nth-child(2) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 380px) and (max-width: 649px) {
+  .subnets {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .subnet:nth-child(2) {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+}
+
+@container (min-width: 650px) {
+  .subnets {
+    grid-template-columns: 1.2fr 2.3fr 1fr;
+  }
+}

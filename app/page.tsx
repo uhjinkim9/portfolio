@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { VpcDiagram } from "@/components/VpcDiagram";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -42,15 +43,17 @@ export default function Home() {
         <div className="absolute inset-y-0 right-0 hidden w-[38%] border-l border-line fine-grid lg:block" />
         <div className="container-grid relative grid min-h-[calc(100vh-64px)] items-center py-20 lg:grid-cols-[1fr_360px] lg:gap-20">
           <div>
-            <div className="eyebrow mb-9">DevOps / Infrastructure Operations Engineer</div>
+            <div className="eyebrow mb-9">김어진 · DevOps 포트폴리오</div>
             <h1 className="max-w-5xl text-[clamp(2.65rem,6.8vw,6.65rem)] font-black leading-[.94] tracking-[-.055em]">
-              서비스를 만드는 일에서,
+              백엔드 개발에서
               <br />
-              <span className="text-ember">서비스의 기반을 다지는 일로.</span>
+              <span className="text-ember">인프라 운영으로</span>
             </h1>
             <p className="mt-9 max-w-2xl text-lg font-medium leading-8 text-black/65 md:text-xl">
               백엔드 개발 실무 2년(2024.09–2026.09)을 경험한 김어진입니다.
-              Mercury Lab에서 개인 서비스를 운영하며 자원과 환경에 맞는 인프라를 설계합니다.
+              <br />
+              지금은 Mercury Lab에서 개인 서비스를 운영하며 배포와 인프라를
+              배우고 있습니다.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <a
@@ -59,7 +62,11 @@ export default function Home() {
               >
                 프로젝트 보기 <ArrowDown size={17} />
               </a>
-              <a href="/kim-eojin-portfolio.pdf" download="김어진-포트폴리오.pdf" className="flex items-center gap-3 border border-ink px-6 py-4 text-sm font-bold hover:bg-ink hover:text-white">
+              <a
+                href="/kim-eojin-portfolio.pdf"
+                download="김어진-포트폴리오.pdf"
+                className="flex items-center gap-3 border border-ink px-6 py-4 text-sm font-bold hover:bg-ink hover:text-white"
+              >
                 PDF 다운로드 <Download size={17} />
               </a>
             </div>
@@ -70,6 +77,7 @@ export default function Home() {
               ["LATEST", "Mercury Lab 독립 모니터링 구축"],
               ["FOCUS", "Cloud · GitOps · Reliability"],
               ["EMAIL", "uhjinkim9@gmail.com"],
+              ["GITHUB", "https://github.com/uhjinkim9"],
             ].map(([k, v]) => (
               <div
                 key={k}
@@ -78,7 +86,18 @@ export default function Home() {
                 <span className="text-[10px] font-black tracking-widest text-ember">
                   {k}
                 </span>
-                <span className="text-sm font-bold">{v}</span>
+                {k === "GITHUB" ? (
+                  <a
+                    href={v}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="min-w-0 break-words text-sm font-bold underline underline-offset-4 hover:text-ember"
+                  >
+                    {v}
+                  </a>
+                ) : (
+                  <span className="text-sm font-bold">{v}</span>
+                )}
               </div>
             ))}
           </aside>
@@ -93,24 +112,28 @@ export default function Home() {
           <div>
             <div className="eyebrow">About</div>
             <p className="mt-5 max-w-xs text-sm leading-7 text-white/50">
-              회사에서는 애플리케이션 개발과 운영 배포를 경험했고,
-              개인 프로젝트에서는 네트워크와 데이터 이전까지 직접 맡았습니다.
+              회사에서는 애플리케이션 개발과 운영 배포를 경험했고, 개인
+              프로젝트에서는 AWS로 서비스를 옮기고 백업과 모니터링을
+              실습했습니다.
             </p>
           </div>
           <div>
             <p className="text-[1.6rem] font-bold leading-[1.45] tracking-tight md:text-[2.55rem] md:leading-[1.35]">
-              배포 경로와 데이터 전환 순서를 설계하고,
-              <span className="text-ember"> 실제 응답과 동기화 상태</span>로 결과를 확인합니다.
+              개발한 서비스가 어떤 환경에서 동작하고, 문제가 생기면 어떻게
+              확인하는지에 관심이 있습니다.
             </p>
             <div className="mt-16 grid gap-px bg-white/15 sm:grid-cols-2">
               {[
                 ["2년의 개발 실무", "MSA 구조 개선과 Kubernetes 배포"],
                 ["Cloud Migration", "NHN Cloud → AWS 단계적 전환"],
-                ["IaC & Data Protection", "Terraform Plan 검증과 PostgreSQL 복원"],
+                [
+                  "IaC & Data Protection",
+                  "Terraform Plan 검증과 PostgreSQL 복원",
+                ],
                 ["Observability", "독립 모니터링과 장애 알림 검증"],
               ].map(([n, t]) => (
                 <div key={t} className="bg-ink py-7 sm:px-6">
-                  <strong className="block text-3xl text-ember">{n}</strong>
+                  <strong className="block text-lg text-white">{n}</strong>
                   <span className="mt-2 block text-sm text-white/50">{t}</span>
                 </div>
               ))}
@@ -146,9 +169,11 @@ export default function Home() {
                   </div>
                   <Link
                     href={`/projects/${p.slug}`}
-                    className="project-image relative block aspect-[16/10] bg-paper fine-grid"
+                    className={`project-image relative grid items-center bg-paper fine-grid ${p.heroDiagram ? "min-h-full py-5 px-3" : "aspect-[16/10]"}`}
                   >
-                    {p.heroImage ? (
+                    {p.heroDiagram ? (
+                      <VpcDiagram />
+                    ) : p.heroImage ? (
                       <Image
                         src={p.heroImage}
                         alt={`${p.title} 대표 이미지`}
@@ -177,15 +202,19 @@ export default function Home() {
                   <p className="mt-3 text-[.95rem] font-bold text-black/50 md:text-base">
                     {p.subtitle}
                   </p>
-                  <div className="my-7 border-y border-line py-5">
-                    <strong className="text-3xl font-black text-ember">
-                      {p.metric}
-                    </strong>
-                    <span className="ml-3 text-sm font-bold text-black/50">
-                      {p.metricLabel}
-                    </span>
-                  </div>
-                  <p className="leading-7 text-black/65">{p.description}</p>
+                  {p.metric && (
+                    <div className="my-7 border-y border-line py-5">
+                      <strong className="text-3xl font-black text-ember">
+                        {p.metric}
+                      </strong>
+                      <span className="ml-3 text-sm font-bold text-black/50">
+                        {p.metricLabel}
+                      </span>
+                    </div>
+                  )}
+                  <p className="mt-5 leading-7 text-black/65">
+                    {p.description}
+                  </p>
                   <div className="mt-7 flex flex-wrap gap-2">
                     {p.tags.map((tag) => (
                       <span
@@ -209,7 +238,9 @@ export default function Home() {
 
           <section className="mt-24 border-t-2 border-ink pt-8">
             <div className="eyebrow">Next Step</div>
-            <h3 className="mt-4 text-2xl font-black">구축 이후에도, 운영하며 배우고 있습니다.</h3>
+            <h3 className="mt-4 text-2xl font-black">
+              구축 이후에도, 운영하며 배우고 있습니다.
+            </h3>
             <ul className="mt-5 list-disc space-y-2 pl-5 text-black/65">
               <li>기존 AWS 리소스의 Terraform 편입 계속 진행</li>
               <li>Ansible을 통한 서버 설정 관리</li>
@@ -223,9 +254,9 @@ export default function Home() {
         className="border-y border-line bg-white py-24 md:py-32"
       >
         <div className="container-grid">
-          <div className="eyebrow">Key Competencies</div>
+          <div className="eyebrow">Hands-on Experience</div>
           <h2 className="mt-5 max-w-3xl text-[1.9rem] font-black tracking-tight md:text-[3.2rem]">
-            인프라 설계부터 배포 검증까지
+            인프라 운영에서 해본 일
           </h2>
           <div className="mt-16 grid border-l border-t border-line md:grid-cols-3">
             {[
@@ -313,7 +344,12 @@ export default function Home() {
             >
               <Github size={18} /> GitHub
             </a>
-            <a href="https://blog.naver.com/rtqa" target="_blank" rel="noreferrer" className="flex items-center gap-3 border border-white/60 px-6 py-4 font-bold">
+            <a
+              href="https://blog.naver.com/rtqa"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 border border-white/60 px-6 py-4 font-bold"
+            >
               <BookOpen size={18} /> 운영 기록 블로그
             </a>
           </div>

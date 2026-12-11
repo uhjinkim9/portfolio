@@ -1,0 +1,43 @@
+.diagram {
+  container-type: inline-size;
+  margin-block: 2rem;
+}
+
+.steps {
+  --line: #4c6978;
+  --gap: clamp(12px, 2cqi, 22px);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--gap);
+  color: #202e35;
+  font-size: clamp(14px, 1.8cqi, 17px);
+  font-weight: 600;
+  text-align: center;
+}
+
+.steps li {
+  position: relative;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: .7em .25em;
+}
+
+.steps li + li::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: calc(var(--gap) + 2px);
+  height: 1px;
+  background: var(--line);
+}
+
+@container (max-width: 559px) {
+  .steps { grid-template-columns: 1fr; }
+  .steps li + li::before {
+    inset: auto auto 100% 50%;
+    width: 1px;
+    height: calc(var(--gap) + 2px);
+  }
+}

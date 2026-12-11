@@ -6,6 +6,8 @@ export type ProjectSection = {
   eyebrow: string;
   title: string;
   body: string[];
+  details?: [label: string, text: string, diagram?: "keycloak" | "alerts" | "probe"][];
+  diagram?: "notifications" | "deployment" | "cutover" | "monitoring";
   bullets?: string[];
   image?: { src: string; alt: string; caption: string };
 };
@@ -19,11 +21,12 @@ export type Project = {
   period: string;
   team: string;
   role: string;
-  metric: string;
-  metricLabel: string;
+  metric?: string;
+  metricLabel?: string;
   description: string;
   tags: string[];
   heroImage?: string;
+  heroDiagram?: "aws-vpc";
   heroCaption?: string;
   liveUrl?: string;
   summary: string;
@@ -233,10 +236,7 @@ export const otherExperiences = [
   },
 ];
 
-export const projects = [
-  ...featuredProjects,
-  ...legacyProjects,
-];
+export const projects = [...featuredProjects, ...legacyProjects];
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);

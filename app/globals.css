@@ -74,9 +74,9 @@ section.bg-ink {
 
 .mercury-portrait {
   position: relative;
-  aspect-ratio: 1.42;
+  aspect-ratio: 1729 / 910;
   overflow: hidden;
-  background: #e8eef0 url("/images/mercury-curation.png") center / cover no-repeat;
+  background: #e8eef0 url("/images/mercury-curation.png") center / contain no-repeat;
 }
 
 .mercury-portrait::after {
